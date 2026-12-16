@@ -4,6 +4,13 @@
 
 Horizonte RF helps you reduce noise and isolate interference while listening to shortwave stations in SDR# Studio. Learn the noise on a nearby empty channel, return to the station and switch processing on and off to hear the difference.
 
+> [!IMPORTANT]
+> **Receiver compatibility in HF**
+>
+> - **RTL-SDR Blog V4L** — Tested with SDR# Studio 1921 x64. The optional Horizonte driver 1.1 enables **V4L HF IF gain** below 28.8 MHz on this model only.
+> - **RTL-SDR Blog V4** — I have not tested this receiver. Driver 1.1 recognizes the V4, but reception with Horizonte RF remains unverified. If SDR# already works with the [official driver](https://www.rtl-sdr.com/V4/), keep it. Installing driver 1.1 will not enable the V4L IF control on the V4.
+> - **RTL-SDR Blog V3 with Nooelec Ham It Up** — I plan to test this setup in quadrature mode. Compatibility is unconfirmed. In a separate V3 test using direct sampling (Q branch), SDR# received samples but I could not receive the intended station.
+
 ## Download and install
 
 Under **Assets**, choose **Horizonte-RF-SDRSharp-0.8.54.zip** for version 0.8.54. The automatic **Source code** archives contain only the repository files. The plugin DLL is in the release ZIP.
