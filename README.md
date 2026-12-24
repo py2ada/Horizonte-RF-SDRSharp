@@ -1,6 +1,6 @@
 # Horizonte RF for SDR#
 
-**[Download Horizonte RF + V4L (ZIP)](https://github.com/py2ada/Horizonte-RF-SDRSharp/archive/refs/heads/main.zip)** · [Report an issue](https://github.com/py2ada/Horizonte-RF-SDRSharp/issues) · [PY2ADA Experiments](https://py2ada.blogspot.com/)
+**[Download the latest Horizonte RF + RTL-SDR driver](https://github.com/py2ada/Horizonte-RF-SDRSharp/releases/latest)** · [Report an issue](https://github.com/py2ada/Horizonte-RF-SDRSharp/issues) · [PY2ADA Experiments](https://py2ada.blogspot.com/)
 
 Horizonte RF helps you reduce noise and isolate interference while listening to shortwave stations in SDR# Studio. Learn the noise on a nearby empty channel, return to the station and switch processing on and off to hear the difference.
 
@@ -8,7 +8,7 @@ Horizonte RF helps you reduce noise and isolate interference while listening to 
 
 1. Download [SDR# x64](https://airspy.com/download/) and extract it. Leave SDR# closed.
 2. Connect the V4L. Run [Zadig](https://zadig.akeo.ie/) as administrator. Select **Options → List All Devices**. Choose the V4L **Bulk-In, Interface (Interface 0)** and verify **0BDA 2838 00**. If unsure, stop and check the [official guide](https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/). Choose **WinUSB** and click **Install Driver** or **Replace Driver**. Skip this change if WinUSB is already on the left.
-3. [Download Horizonte RF + V4L (ZIP)](https://github.com/py2ada/Horizonte-RF-SDRSharp/archive/refs/heads/main.zip). Extract once. Open the extracted folder and copy the two DLLs as shown below. Create the subfolder if needed.
+3. [Download the latest Horizonte RF + RTL-SDR driver](https://github.com/py2ada/Horizonte-RF-SDRSharp/releases/latest). Under **Assets**, select **Horizonte-RF-…-x64.zip**. Skip the source archives. Extract once. Open the extracted folder and copy the two DLLs as shown below. Create the subfolder if needed.
 4. Connect the antenna. Open SDR#, select **RTL-SDR USB → Quadrature sampling**, start reception and open **Horizonte RF** from the panels menu.
 
 | File | Where to copy it |
@@ -19,11 +19,11 @@ Horizonte RF helps you reduce noise and isolate interference while listening to 
 > [!IMPORTANT]
 > **Receiver compatibility in HF**
 >
-> - **RTL-SDR Blog V4L** — Tested with SDR# Studio 1921 x64. The included Horizonte driver 1.1 enables **V4L HF IF gain** below 28.8 MHz on this model only.
-> - **RTL-SDR Blog V4** — I have not tested this receiver. Driver 1.1 recognizes the V4, but reception with Horizonte RF remains unverified. If SDR# already works with the [official driver](https://www.rtl-sdr.com/V4/), keep it. Installing driver 1.1 will not enable the V4L IF control on the V4.
-> - **RTL-SDR Blog V3 with Nooelec Ham It Up** — I plan to test this setup in quadrature mode. Compatibility is unconfirmed. In a separate V3 test using direct sampling (Q branch), SDR# received samples but I could not receive the intended station.
+> - **RTL-SDR Blog V4L** — Tested with SDR# Studio 1921 x64. The included driver 1.2 RC2 supports manual IF gain.
+> - **RTL-SDR Blog V4** — I have not tested this receiver. Support remains experimental. If SDR# already works with the [official driver](https://www.rtl-sdr.com/V4/), keep it.
+> - **RTL-SDR Blog V3 with Nooelec Ham It Up** — Tested in quadrature mode with manual IF gain. In a separate V3 test using direct sampling (Q branch), SDR# received samples but I could not receive the intended station.
 
-The independent V4L HF driver 1.1 includes manual IF gain below 28.8 MHz. [Driver source and license (GPL-2.0-or-later)](https://github.com/py2ada/Horizonte-RF-SDRSharp/blob/4a97de12a2eec57c174c08a57027e857a2e75828/V4L-1.1-source.zip) · [Official V4L page](https://www.rtl-sdr.com/rtl-sdr-blog-v4l-lite-now-available-for-purchase/)
+RTL-SDR driver 1.2 RC2. [Driver source and license (GPL-2.0-or-later)](https://github.com/py2ada/Horizonte-RF-SDRSharp/releases/download/v0.9.0/RTL-SDR-1.2-RC2-source.zip) · [Official V4L page](https://www.rtl-sdr.com/rtl-sdr-blog-v4l-lite-now-available-for-purchase/)
 
 ## Requirements and compatibility
 
@@ -51,7 +51,7 @@ Other SDR# builds and 32-bit editions are untested.
 
 - Learn harmonic hum on an empty channel. Review the detected frequencies and apply narrow cuts to reduce hum while limiting the effect on nearby speech frequencies. This stage affects audio only, so use an audio recording to evaluate it.
 
-The **Recording** tab saves audio or tuned-channel I/Q. The **RF Noise Blanker** and **AGC** panels control native SDR# settings independently of Horizonte's **Active** switch.
+The **Recording** tab saves audio or tuned-channel I/Q. The **RF Noise Blanker** panel offers SDR# Native and Horizonte Adaptive. Both the blanker and the SDR# **AGC** operate independently of Horizonte's **Active** switch.
 
 ## First listening test
 
